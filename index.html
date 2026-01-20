@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="script.js" defer></script>
+</head>
+<style>
+   /* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY AVEC DÉGRADÉ */
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    color: #0f172a;
+    min-height: 100vh;
+    padding: 30px;
+}
+
+/* CONTENEUR */
+main {
+    max-width: 750px;
+    margin: auto;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    color: white;
+    padding: 35px;
+    border-radius: 14px;
+    text-align: center;
+    margin-bottom: 30px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    animation: fadeDown 0.8s ease;
+}
+
+header h1 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+
+header p {
+    opacity: 0.9;
+}
+
+/* CARTES */
+section {
+    background: rgba(255,255,255,0.95);
+    padding: 30px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    animation: fadeUp 0.8s ease;
+}
+
+/* MESSAGE */
+#message {
+    font-size: 1.4rem;
+    text-align: center;
+    font-style: italic;
+    margin-bottom: 25px;
+    color: #1e293b;
+}
+
+/* BOUTONS */
+button,
+input[type="submit"] {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover,
+input[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(34,197,94,0.4);
+}
+
+/* FORMULAIRE */
+form label {
+    display: block;
+    margin-top: 20px;
+    font-weight: 600;
+    color: #334155;
+}
+
+form input,
+form select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+form input:focus,
+form select:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.2);
+}
+
+/* MESSAGE RÉSULTAT */
+#result {
+    margin-top: 20px;
+    font-weight: bold;
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    margin-top: 40px;
+    color: #e5e7eb;
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    body {
+        padding: 15px;
+    }
+}
+
+
+    
+
+    
+</style>
+<body>
+    <header>
+    <h1>Bienvenue sur Wazuh</h1>
+    <p>Wazuh est une plateforme de motivation journaliere</p>
+    <p>Un message peut changer ton état d’esprit.</p>
+</header>
+<main>
+    <section>
+        <p id="message">Croyez en vous et tout sera possible.</p>
+        <button id="changeMessage" onclick="currentIndex = (currentIndex + 1) % messages.length; document.getElementById('message').textContent = messages[currentIndex];">Changer de message</button>
+    </section>
+    <section>
+        <h2>Intéressé? Inscrivez-vous pour plus de motivation</h2>
+        <form action="#" method="post" id="form">
+            <label for="name">Nom:</label>
+            <input type="text" id="name" name="name" placeholder="Entrez votre Nom" required><br><br>
+            <label for="prenom">Prénom:</label>
+            <input type="text" id="prenom" name="prenom" placeholder="Entrez votre Prénom" required><br><br>
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" placeholder="alpha@gmail.com" required><br><br>
+            <label for="password">Mot de passe:</label>
+            <input type="password" id="password" name="password" placeholder="Mot de passe" required><br><br>
+            <label for="confirmPassword">Confirmer le mot de passe:</label>
+            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirmez" required><br><br>
+            <label for="préférencemessage">Préférences de message:</label>
+            <select id="préférencemessage" name="préférencemessage" required>
+                <option value="motivation">Motivation</option>
+                <option value="inspiration">Inspiration</option>
+                <option value="confiance">Confiance en soi</option>
+            </select><br><br>
+            <input type="submit" value="S'inscrire">
+        </form>
+        <p id="result"></p>
+    </section>
+</main>
+<footer>
+    &copy; 2024 Wazuh. Tous droits réservés.
+</body>
+</html>
